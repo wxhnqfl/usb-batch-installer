@@ -16,8 +16,8 @@
 
 | 文件 | 说明 |
 |---|---|
-| `软件一键批量安装器-v6.9.exe` | 单文件绿色版，双击即用；首次运行会弹 UAC，点「是」 |
-| `软件一键批量安装器-v6.9.zip` | 便携包：exe + `启动装机工具箱.bat` + `bootstrap.ps1` + `使用说明.txt`，解压到 U 盘即可 |
+| `usb-batch-installer-v6.9.exe` | 单文件绿色版，双击即用；首次运行会弹 UAC，点「是」 |
+| `usb-batch-installer-v6.9.zip` | 便携包：exe + `启动装机工具箱.bat` + `bootstrap.ps1` + `使用说明.txt`，解压到 U 盘即可 |
 
 > 两个文件都只含主程序。`Tools\` 离线资源（7-Zip、VC++/DX 运行库、Dism++、ODT 等）体积大且属第三方，请按 [`Tools/README.md`](Tools/README.md) 自行下载放入；缺哪个只影响对应按钮，不影响其他功能。
 
