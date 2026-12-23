@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 编译（系统自带 .NET Framework 4.0 csc）
+        shell: pwsh
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if (-not (Test-Path -LiteralPath $csc)) {
+            $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe'
+          }
+          $out = Join-Path $env:GITHUB_WORKSPACE '软件一键批量安装器.exe'
+          $files = @('Installer.cs','Merge.cs','Driver.cs','Tools.cs','Core.cs','Theme.cs','Downloads.cs','SysInfo.cs')
+          Push-Location (Join-Path $env:GITHUB_WORKSPACE 'src')
+          $cscArgs = @(
+            '/target:winexe','/platform:anycpu','/nologo','/codepage:65001',
+            "/out:$out",
+            '/reference:System.dll',
+            '/reference:System.Windows.Forms.dll',
+            '/reference:System.Drawing.dll',
+            '/reference:System.Management.dll',
+            '/reference:Microsoft.VisualBasic.dll',
+            '/win32manifest:app.manifest'
+          ) + $files
+          & $csc @cscArgs
+          $code = $LASTEXITCODE
+          Pop-Location
+          if ($code -ne 0) { exit $code }
+          if (-not (Test-Path -LiteralPath $out)) { throw 'exe 未生成' }
+          Get-Item -LiteralPath $out | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 软件一键批量安装器
+          path: 软件一键批量安装器.exe
