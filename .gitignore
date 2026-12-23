@@ -1,0 +1,16 @@
+# 编译产物
+*.exe
+*.pdb
+src/build_err.txt
+bin/
+obj/
+
+# Visual Studio / 临时文件
+.vs/
+*.user
+*.suo
+*.log
+
+# 第三方离线工具（体积大、各自有独立许可，不入库）
+Tools/*
+!Tools/README.md
